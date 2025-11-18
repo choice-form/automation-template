@@ -1,0 +1,159 @@
+{
+  "id": "official-example-data-sync",
+  "name": "Example Data Sync",
+  "description": "A simple example template for data synchronization workflows",
+  "version": "1.0.0",
+  "author": {
+    "name": "ChoiceForm Team",
+    "github": "choice-form",
+    "avatar": "https://avatars.githubusercontent.com/u/choiceform"
+  },
+  "category": "data_automation",
+  "subCategory": "Data Processing",
+  "difficulty": "beginner",
+  "complexity": "simple",
+  "tags": [
+    "data sync",
+    "automation",
+    "example"
+  ],
+  "industry": [
+    "General"
+  ],
+  "useCase": [
+    "data synchronization",
+    "workflow example"
+  ],
+  "isPopular": true,
+  "isFeatured": true,
+  "metadata": {
+    "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-01-01T00:00:00Z",
+    "downloads": 0,
+    "rating": 5,
+    "reviews": 0
+  },
+  "stats": {
+    "usageCount": 0,
+    "successfulInstalls": 0
+  },
+  "config": {
+    "compatibility": {
+      "minVersion": "1.0.0"
+    },
+    "requiredCredentials": [],
+    "parameters": {
+      "syncInterval": {
+        "type": "select",
+        "label": "Sync Interval",
+        "description": "How often to sync data",
+        "required": true,
+        "default": "hourly",
+        "options": [
+          {
+            "label": "Every Hour",
+            "value": "hourly"
+          },
+          {
+            "label": "Every Day",
+            "value": "daily"
+          },
+          {
+            "label": "Every Week",
+            "value": "weekly"
+          }
+        ]
+      }
+    }
+  },
+  "workflow": {
+    "id": "workflow_example_data_sync",
+    "name": "Example Data Sync",
+    "description": "A simple example workflow",
+    "version": "1.0.0",
+    "isActive": false,
+    "status": "idle",
+    "nodes": [
+      {
+        "id": "trigger_1",
+        "name": "Schedule Trigger",
+        "type": "trigger.schedule",
+        "category": "trigger",
+        "position": {
+          "x": 100,
+          "y": 100
+        },
+        "status": "idle",
+        "activated": true,
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "output",
+            "type": "output",
+            "label": "Trigger Output"
+          }
+        ],
+        "parameters": {
+          "schedule": "0 * * * *",
+          "timezone": "UTC"
+        },
+        "settings": {}
+      },
+      {
+        "id": "action_1",
+        "name": "Process Data",
+        "type": "action.transform",
+        "category": "action",
+        "position": {
+          "x": 400,
+          "y": 100
+        },
+        "status": "idle",
+        "activated": true,
+        "inputs": [
+          {
+            "id": "input",
+            "type": "input",
+            "label": "Data Input"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "output",
+            "type": "output",
+            "label": "Processed Data"
+          }
+        ],
+        "parameters": {
+          "operation": "transform"
+        },
+        "settings": {}
+      }
+    ],
+    "connections": [
+      {
+        "id": "conn_1",
+        "sourceNodeId": "trigger_1",
+        "sourcePortId": 0,
+        "targetNodeId": "action_1",
+        "targetPortId": 0
+      }
+    ],
+    "groups": [],
+    "settings": {
+      "errorHandling": "stopOnError",
+      "retryAttempts": 3,
+      "timeout": 300,
+      "timezone": "UTC"
+    },
+    "metadata": {
+      "author": "ChoiceForm Team",
+      "createdAt": "2024-01-01T00:00:00Z",
+      "updatedAt": "2024-01-01T00:00:00Z",
+      "tags": [
+        "example"
+      ]
+    }
+  }
+}
+
